@@ -1,0 +1,99 @@
+﻿@model Nhom2_CNPM.Models.TOY
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TOY</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TenToy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TenToy)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SoLuong)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SoLuong)
+        </dd>
+
+        <dt>
+            Hình ảnh
+        </dt>
+
+        <dd>
+            <img src="~/Images/Banh/@Model.HinhAnh" alt="Ảnh sản phẩm" style="max-width: 300px; height: auto;" />
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GiaGoc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GiaGoc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MoTa)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MoTa)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NgayTao)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NgayTao)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.VAT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.VAT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GiaKM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GiaKM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DANHMUC.MaDanhMuc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DANHMUC.MaDanhMuc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KHUYENMAI.MaKM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KHUYENMAI.MaKM)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MaToy }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

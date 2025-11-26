@@ -1,0 +1,20 @@
+﻿@model IEnumerable<Nhom2_CNPM.Models.TOY>
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<h2 style="text-align:center;">DANH SÁCH SẢN PHẨM</h2>
+<hr />
+<section class="cake-list">
+    @foreach (var item in Model)
+    {
+        <div class="cake-card">
+            <img src="@Url.Content("~/image/" + item.HinhAnh)" alt="@item.TenToy" />
+            <h3>@item.TenToy</h3>
+            <p>Giá: @item.GiaKM.ToString("N0") VNĐ</p>
+            <a href="@Url.Action("ChiTiet", "ChiTiet", new { id = item.MaToy })">Xem chi tiết</a>
+        </div>
+    }
+</section>
+

@@ -1,0 +1,51 @@
+﻿@model Nhom2_CNPM.Models.VANCHUYEN
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>VANCHUYEN</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrangThai)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TenDonVi)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TenDonVi)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PhiVanChuyen)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PhiVanChuyen)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ThoiGianGiao)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ThoiGianGiao)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MaVanChuyen }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

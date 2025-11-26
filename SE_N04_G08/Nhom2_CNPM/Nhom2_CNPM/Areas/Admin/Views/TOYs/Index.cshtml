@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Nhom2_CNPM.Models.TOY>
+
+@{
+    ViewBag.Title = "Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>QUẢN LÝ SẢN PHẨM</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TenToy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SoLuong)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HinhAnh)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GiaGoc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MoTa)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayTao)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VAT)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GiaKM)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DANHMUC.MaDanhMuc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.KHUYENMAI.MaKM)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.TenToy
+        </td>
+        <td>
+            @item.SoLuong
+        </td>
+        <td>
+            <img src="@Url.Content("~/image/" + item.HinhAnh)" width="100" height="100" />
+        </td>
+        <td>
+            @item.GiaGoc.ToString("N0")
+        </td>
+        <td>
+            @item.MoTa
+        </td>
+        <td>
+            @item.NgayTao.ToString("dd/MM/yyyy")
+        </td>
+        <td>
+            @item.VAT
+        </td>
+        <td>
+            @item.GiaKM.ToString("N0")
+        </td>
+        <td>
+            @item.DANHMUC.MaDanhMuc
+        </td>
+        <td>
+            @(item.KHUYENMAI == null ? "" : item.KHUYENMAI.MaKM)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.MaToy }) |
+            @Html.ActionLink("Details", "Details", new { id=item.MaToy }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.MaToy })
+        </td>
+    </tr>
+}
+
+</table>

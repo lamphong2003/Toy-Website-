@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DBToyModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CHITIETDONHANG">
+          <Key>
+            <PropertyRef Name="IdDonHang" />
+            <PropertyRef Name="MaToy" />
+          </Key>
+          <Property Name="SoLuong" Type="int" Nullable="false" />
+          <Property Name="ThanhTien" Type="money" Nullable="false" />
+          <Property Name="TenToy" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DonGia" Type="money" Nullable="false" />
+          <Property Name="IdDonHang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="MaToy" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DANHMUC">
+          <Key>
+            <PropertyRef Name="MaDanhMuc" />
+          </Key>
+          <Property Name="MaDanhMuc" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenDanhMuc" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DONHANG">
+          <Key>
+            <PropertyRef Name="IdDonHang" />
+          </Key>
+          <Property Name="IdDonHang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="NgayDat" Type="date" Nullable="false" />
+          <Property Name="tongSL" Type="int" Nullable="false" />
+          <Property Name="TongTien" Type="money" />
+          <Property Name="MaVanChuyen" Type="varchar" MaxLength="10" />
+          <Property Name="idKhachHang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="idNV" Type="varchar" MaxLength="10" />
+          <Property Name="LyDoHuy" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="GIOHANG">
+          <Key>
+            <PropertyRef Name="IdGioHang" />
+          </Key>
+          <Property Name="IdGioHang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="SoLuong" Type="int" Nullable="false" />
+          <Property Name="idKhachHang" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KHACHHANG">
+          <Key>
+            <PropertyRef Name="idKhachHang" />
+          </Key>
+          <Property Name="idKhachHang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ten" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SDT" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KHUYENMAI">
+          <Key>
+            <PropertyRef Name="MaKM" />
+          </Key>
+          <Property Name="MaKM" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenKM" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="PhanTramGiam" Type="float" Nullable="false" />
+          <Property Name="NgayBatDau" Type="date" Nullable="false" />
+          <Property Name="NgayKetThuc" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NHANVIEN">
+          <Key>
+            <PropertyRef Name="idNV" />
+          </Key>
+          <Property Name="idNV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenNV" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Luong" Type="money" Nullable="false" />
+          <Property Name="SDT" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="THANHTOAN">
+          <Key>
+            <PropertyRef Name="idTT" />
+          </Key>
+          <Property Name="PhuongThucTT" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="idTT" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="IdDonHang" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TOY">
+          <Key>
+            <PropertyRef Name="MaToy" />
+          </Key>
+          <Property Name="MaToy" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenToy" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SoLuong" Type="int" Nullable="false" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="GiaGoc" Type="money" Nullable="false" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="NgayTao" Type="date" Nullable="false" />
+          <Property Name="VAT" Type="float" Nullable="false" />
+          <Property Name="GiaKM" Type="money" Nullable="false" />
+          <Property Name="MaDanhMuc" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="MaKM" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Trong">
+          <Key>
+            <PropertyRef Name="MaToy" />
+            <PropertyRef Name="IdGioHang" />
+          </Key>
+          <Property Name="MaToy" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="IdGioHang" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VANCHUYEN">
+          <Key>
+            <PropertyRef Name="MaVanChuyen" />
+          </Key>
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="MaVanChuyen" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenDonVi" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="PhiVanChuyen" Type="money" Nullable="false" />
+          <Property Name="ThoiGianGiao" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__CHITIETDO__IdDon__656C112C">
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="1" />
+          <End Role="CHITIETDONHANG" Type="Self.CHITIETDONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Principal>
+            <Dependent Role="CHITIETDONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CHITIETDO__MaToy__66603565">
+          <End Role="TOY" Type="Self.TOY" Multiplicity="1" />
+          <End Role="CHITIETDONHANG" Type="Self.CHITIETDONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TOY">
+              <PropertyRef Name="MaToy" />
+            </Principal>
+            <Dependent Role="CHITIETDONHANG">
+              <PropertyRef Name="MaToy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__idKhach__5812160E">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__idNV__59063A47">
+          <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHANVIEN">
+              <PropertyRef Name="idNV" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="idNV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__MaVanCh__571DF1D5">
+          <End Role="VANCHUYEN" Type="Self.VANCHUYEN" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VANCHUYEN">
+              <PropertyRef Name="MaVanChuyen" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MaVanChuyen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GIOHANG__idKhach__5EBF139D">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__THANHTOAN__IdDon__5BE2A6F2">
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="1" />
+          <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Principal>
+            <Dependent Role="THANHTOAN">
+              <PropertyRef Name="IdDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TOY__MaDanhMuc__534D60F1">
+          <End Role="DANHMUC" Type="Self.DANHMUC" Multiplicity="1" />
+          <End Role="TOY" Type="Self.TOY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANHMUC">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="TOY">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TOY__MaKM__5441852A">
+          <End Role="KHUYENMAI" Type="Self.KHUYENMAI" Multiplicity="0..1" />
+          <End Role="TOY" Type="Self.TOY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHUYENMAI">
+              <PropertyRef Name="MaKM" />
+            </Principal>
+            <Dependent Role="TOY">
+              <PropertyRef Name="MaKM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Trong__IdGioHang__628FA481">
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="1" />
+          <End Role="Trong" Type="Self.Trong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GIOHANG">
+              <PropertyRef Name="IdGioHang" />
+            </Principal>
+            <Dependent Role="Trong">
+              <PropertyRef Name="IdGioHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Trong__MaToy__619B8048">
+          <End Role="TOY" Type="Self.TOY" Multiplicity="1" />
+          <End Role="Trong" Type="Self.Trong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TOY">
+              <PropertyRef Name="MaToy" />
+            </Principal>
+            <Dependent Role="Trong">
+              <PropertyRef Name="MaToy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DBToyModelStoreContainer">
+          <EntitySet Name="CHITIETDONHANG" EntityType="Self.CHITIETDONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DANHMUC" EntityType="Self.DANHMUC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DONHANG" EntityType="Self.DONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GIOHANG" EntityType="Self.GIOHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KHACHHANG" EntityType="Self.KHACHHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KHUYENMAI" EntityType="Self.KHUYENMAI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NHANVIEN" EntityType="Self.NHANVIEN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="THANHTOAN" EntityType="Self.THANHTOAN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TOY" EntityType="Self.TOY" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Trong" EntityType="Self.Trong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VANCHUYEN" EntityType="Self.VANCHUYEN" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__CHITIETDO__IdDon__656C112C" Association="Self.FK__CHITIETDO__IdDon__656C112C">
+            <End Role="DONHANG" EntitySet="DONHANG" />
+            <End Role="CHITIETDONHANG" EntitySet="CHITIETDONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CHITIETDO__MaToy__66603565" Association="Self.FK__CHITIETDO__MaToy__66603565">
+            <End Role="TOY" EntitySet="TOY" />
+            <End Role="CHITIETDONHANG" EntitySet="CHITIETDONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__idKhach__5812160E" Association="Self.FK__DONHANG__idKhach__5812160E">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__idNV__59063A47" Association="Self.FK__DONHANG__idNV__59063A47">
+            <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__MaVanCh__571DF1D5" Association="Self.FK__DONHANG__MaVanCh__571DF1D5">
+            <End Role="VANCHUYEN" EntitySet="VANCHUYEN" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GIOHANG__idKhach__5EBF139D" Association="Self.FK__GIOHANG__idKhach__5EBF139D">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__THANHTOAN__IdDon__5BE2A6F2" Association="Self.FK__THANHTOAN__IdDon__5BE2A6F2">
+            <End Role="DONHANG" EntitySet="DONHANG" />
+            <End Role="THANHTOAN" EntitySet="THANHTOAN" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TOY__MaDanhMuc__534D60F1" Association="Self.FK__TOY__MaDanhMuc__534D60F1">
+            <End Role="DANHMUC" EntitySet="DANHMUC" />
+            <End Role="TOY" EntitySet="TOY" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TOY__MaKM__5441852A" Association="Self.FK__TOY__MaKM__5441852A">
+            <End Role="KHUYENMAI" EntitySet="KHUYENMAI" />
+            <End Role="TOY" EntitySet="TOY" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Trong__IdGioHang__628FA481" Association="Self.FK__Trong__IdGioHang__628FA481">
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+            <End Role="Trong" EntitySet="Trong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Trong__MaToy__619B8048" Association="Self.FK__Trong__MaToy__619B8048">
+            <End Role="TOY" EntitySet="TOY" />
+            <End Role="Trong" EntitySet="Trong" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DBToyModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="DBToyEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CHITIETDONHANGs" EntityType="DBToyModel.CHITIETDONHANG" />
+          <EntitySet Name="DANHMUCs" EntityType="DBToyModel.DANHMUC" />
+          <EntitySet Name="DONHANGs" EntityType="DBToyModel.DONHANG" />
+          <EntitySet Name="GIOHANGs" EntityType="DBToyModel.GIOHANG" />
+          <EntitySet Name="KHACHHANGs" EntityType="DBToyModel.KHACHHANG" />
+          <EntitySet Name="KHUYENMAIs" EntityType="DBToyModel.KHUYENMAI" />
+          <EntitySet Name="NHANVIENs" EntityType="DBToyModel.NHANVIEN" />
+          <EntitySet Name="THANHTOANs" EntityType="DBToyModel.THANHTOAN" />
+          <EntitySet Name="TOYs" EntityType="DBToyModel.TOY" />
+          <EntitySet Name="VANCHUYENs" EntityType="DBToyModel.VANCHUYEN" />
+          <AssociationSet Name="FK__CHITIETDO__IdDon__656C112C" Association="DBToyModel.FK__CHITIETDO__IdDon__656C112C">
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+            <End Role="CHITIETDONHANG" EntitySet="CHITIETDONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CHITIETDO__MaToy__66603565" Association="DBToyModel.FK__CHITIETDO__MaToy__66603565">
+            <End Role="TOY" EntitySet="TOYs" />
+            <End Role="CHITIETDONHANG" EntitySet="CHITIETDONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TOY__MaDanhMuc__534D60F1" Association="DBToyModel.FK__TOY__MaDanhMuc__534D60F1">
+            <End Role="DANHMUC" EntitySet="DANHMUCs" />
+            <End Role="TOY" EntitySet="TOYs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__idKhach__5812160E" Association="DBToyModel.FK__DONHANG__idKhach__5812160E">
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__idNV__59063A47" Association="DBToyModel.FK__DONHANG__idNV__59063A47">
+            <End Role="NHANVIEN" EntitySet="NHANVIENs" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DONHANG__MaVanCh__571DF1D5" Association="DBToyModel.FK__DONHANG__MaVanCh__571DF1D5">
+            <End Role="VANCHUYEN" EntitySet="VANCHUYENs" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__THANHTOAN__IdDon__5BE2A6F2" Association="DBToyModel.FK__THANHTOAN__IdDon__5BE2A6F2">
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+            <End Role="THANHTOAN" EntitySet="THANHTOANs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GIOHANG__idKhach__5EBF139D" Association="DBToyModel.FK__GIOHANG__idKhach__5EBF139D">
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+            <End Role="GIOHANG" EntitySet="GIOHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TOY__MaKM__5441852A" Association="DBToyModel.FK__TOY__MaKM__5441852A">
+            <End Role="KHUYENMAI" EntitySet="KHUYENMAIs" />
+            <End Role="TOY" EntitySet="TOYs" />
+          </AssociationSet>
+          <AssociationSet Name="Trong" Association="DBToyModel.Trong">
+            <End Role="GIOHANG" EntitySet="GIOHANGs" />
+            <End Role="TOY" EntitySet="TOYs" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CHITIETDONHANG">
+          <Key>
+            <PropertyRef Name="IdDonHang" />
+            <PropertyRef Name="MaToy" />
+          </Key>
+          <Property Name="SoLuong" Type="Int32" Nullable="false" />
+          <Property Name="ThanhTien" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="TenToy" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DonGia" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="IdDonHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="MaToy" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DONHANG" Relationship="DBToyModel.FK__CHITIETDO__IdDon__656C112C" FromRole="CHITIETDONHANG" ToRole="DONHANG" />
+          <NavigationProperty Name="TOY" Relationship="DBToyModel.FK__CHITIETDO__MaToy__66603565" FromRole="CHITIETDONHANG" ToRole="TOY" />
+        </EntityType>
+        <EntityType Name="DANHMUC">
+          <Key>
+            <PropertyRef Name="MaDanhMuc" />
+          </Key>
+          <Property Name="MaDanhMuc" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenDanhMuc" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TOYs" Relationship="DBToyModel.FK__TOY__MaDanhMuc__534D60F1" FromRole="DANHMUC" ToRole="TOY" />
+        </EntityType>
+        <EntityType Name="DONHANG">
+          <Key>
+            <PropertyRef Name="IdDonHang" />
+          </Key>
+          <Property Name="IdDonHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TrangThai" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="NgayDat" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="tongSL" Type="Int32" Nullable="false" />
+          <Property Name="TongTien" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="MaVanChuyen" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="idKhachHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="idNV" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="LyDoHuy" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CHITIETDONHANGs" Relationship="DBToyModel.FK__CHITIETDO__IdDon__656C112C" FromRole="DONHANG" ToRole="CHITIETDONHANG" />
+          <NavigationProperty Name="KHACHHANG" Relationship="DBToyModel.FK__DONHANG__idKhach__5812160E" FromRole="DONHANG" ToRole="KHACHHANG" />
+          <NavigationProperty Name="NHANVIEN" Relationship="DBToyModel.FK__DONHANG__idNV__59063A47" FromRole="DONHANG" ToRole="NHANVIEN" />
+          <NavigationProperty Name="VANCHUYEN" Relationship="DBToyModel.FK__DONHANG__MaVanCh__571DF1D5" FromRole="DONHANG" ToRole="VANCHUYEN" />
+          <NavigationProperty Name="THANHTOANs" Relationship="DBToyModel.FK__THANHTOAN__IdDon__5BE2A6F2" FromRole="DONHANG" ToRole="THANHTOAN" />
+        </EntityType>
+        <EntityType Name="GIOHANG">
+          <Key>
+            <PropertyRef Name="IdGioHang" />
+          </Key>
+          <Property Name="IdGioHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SoLuong" Type="Int32" Nullable="false" />
+          <Property Name="idKhachHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="KHACHHANG" Relationship="DBToyModel.FK__GIOHANG__idKhach__5EBF139D" FromRole="GIOHANG" ToRole="KHACHHANG" />
+          <NavigationProperty Name="TOYs" Relationship="DBToyModel.Trong" FromRole="GIOHANG" ToRole="TOY" />
+        </EntityType>
+        <EntityType Name="KHACHHANG">
+          <Key>
+            <PropertyRef Name="idKhachHang" />
+          </Key>
+          <Property Name="idKhachHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Ten" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SDT" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DONHANGs" Relationship="DBToyModel.FK__DONHANG__idKhach__5812160E" FromRole="KHACHHANG" ToRole="DONHANG" />
+          <NavigationProperty Name="GIOHANGs" Relationship="DBToyModel.FK__GIOHANG__idKhach__5EBF139D" FromRole="KHACHHANG" ToRole="GIOHANG" />
+        </EntityType>
+        <EntityType Name="KHUYENMAI">
+          <Key>
+            <PropertyRef Name="MaKM" />
+          </Key>
+          <Property Name="MaKM" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenKM" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="PhanTramGiam" Type="Double" Nullable="false" />
+          <Property Name="NgayBatDau" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="NgayKetThuc" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="TOYs" Relationship="DBToyModel.FK__TOY__MaKM__5441852A" FromRole="KHUYENMAI" ToRole="TOY" />
+        </EntityType>
+        <EntityType Name="NHANVIEN">
+          <Key>
+            <PropertyRef Name="idNV" />
+          </Key>
+          <Property Name="idNV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenNV" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Luong" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="SDT" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DONHANGs" Relationship="DBToyModel.FK__DONHANG__idNV__59063A47" FromRole="NHANVIEN" ToRole="DONHANG" />
+        </EntityType>
+        <EntityType Name="THANHTOAN">
+          <Key>
+            <PropertyRef Name="idTT" />
+          </Key>
+          <Property Name="PhuongThucTT" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="idTT" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IdDonHang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DONHANG" Relationship="DBToyModel.FK__THANHTOAN__IdDon__5BE2A6F2" FromRole="THANHTOAN" ToRole="DONHANG" />
+        </EntityType>
+        <EntityType Name="TOY">
+          <Key>
+            <PropertyRef Name="MaToy" />
+          </Key>
+          <Property Name="MaToy" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenToy" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SoLuong" Type="Int32" Nullable="false" />
+          <Property Name="HinhAnh" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="GiaGoc" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="MoTa" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="VAT" Type="Double" Nullable="false" />
+          <Property Name="GiaKM" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="MaDanhMuc" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="MaKM" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CHITIETDONHANGs" Relationship="DBToyModel.FK__CHITIETDO__MaToy__66603565" FromRole="TOY" ToRole="CHITIETDONHANG" />
+          <NavigationProperty Name="DANHMUC" Relationship="DBToyModel.FK__TOY__MaDanhMuc__534D60F1" FromRole="TOY" ToRole="DANHMUC" />
+          <NavigationProperty Name="KHUYENMAI" Relationship="DBToyModel.FK__TOY__MaKM__5441852A" FromRole="TOY" ToRole="KHUYENMAI" />
+          <NavigationProperty Name="GIOHANGs" Relationship="DBToyModel.Trong" FromRole="TOY" ToRole="GIOHANG" />
+        </EntityType>
+        <EntityType Name="VANCHUYEN">
+          <Key>
+            <PropertyRef Name="MaVanChuyen" />
+          </Key>
+          <Property Name="TrangThai" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="MaVanChuyen" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenDonVi" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="PhiVanChuyen" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="ThoiGianGiao" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DONHANGs" Relationship="DBToyModel.FK__DONHANG__MaVanCh__571DF1D5" FromRole="VANCHUYEN" ToRole="DONHANG" />
+        </EntityType>
+        <Association Name="FK__CHITIETDO__IdDon__656C112C">
+          <End Type="DBToyModel.DONHANG" Role="DONHANG" Multiplicity="1" />
+          <End Type="DBToyModel.CHITIETDONHANG" Role="CHITIETDONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Principal>
+            <Dependent Role="CHITIETDONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CHITIETDO__MaToy__66603565">
+          <End Type="DBToyModel.TOY" Role="TOY" Multiplicity="1" />
+          <End Type="DBToyModel.CHITIETDONHANG" Role="CHITIETDONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TOY">
+              <PropertyRef Name="MaToy" />
+            </Principal>
+            <Dependent Role="CHITIETDONHANG">
+              <PropertyRef Name="MaToy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TOY__MaDanhMuc__534D60F1">
+          <End Type="DBToyModel.DANHMUC" Role="DANHMUC" Multiplicity="1" />
+          <End Type="DBToyModel.TOY" Role="TOY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANHMUC">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="TOY">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__idKhach__5812160E">
+          <End Type="DBToyModel.KHACHHANG" Role="KHACHHANG" Multiplicity="1" />
+          <End Type="DBToyModel.DONHANG" Role="DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__idNV__59063A47">
+          <End Type="DBToyModel.NHANVIEN" Role="NHANVIEN" Multiplicity="0..1" />
+          <End Type="DBToyModel.DONHANG" Role="DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHANVIEN">
+              <PropertyRef Name="idNV" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="idNV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DONHANG__MaVanCh__571DF1D5">
+          <End Type="DBToyModel.VANCHUYEN" Role="VANCHUYEN" Multiplicity="0..1" />
+          <End Type="DBToyModel.DONHANG" Role="DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VANCHUYEN">
+              <PropertyRef Name="MaVanChuyen" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MaVanChuyen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__THANHTOAN__IdDon__5BE2A6F2">
+          <End Type="DBToyModel.DONHANG" Role="DONHANG" Multiplicity="1" />
+          <End Type="DBToyModel.THANHTOAN" Role="THANHTOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="IdDonHang" />
+            </Principal>
+            <Dependent Role="THANHTOAN">
+              <PropertyRef Name="IdDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GIOHANG__idKhach__5EBF139D">
+          <End Type="DBToyModel.KHACHHANG" Role="KHACHHANG" Multiplicity="1" />
+          <End Type="DBToyModel.GIOHANG" Role="GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="idKhachHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TOY__MaKM__5441852A">
+          <End Type="DBToyModel.KHUYENMAI" Role="KHUYENMAI" Multiplicity="0..1" />
+          <End Type="DBToyModel.TOY" Role="TOY" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHUYENMAI">
+              <PropertyRef Name="MaKM" />
+            </Principal>
+            <Dependent Role="TOY">
+              <PropertyRef Name="MaKM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Trong">
+          <End Type="DBToyModel.GIOHANG" Role="GIOHANG" Multiplicity="*" />
+          <End Type="DBToyModel.TOY" Role="TOY" Multiplicity="*" />
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DBToyModelStoreContainer" CdmEntityContainer="DBToyEntities">
+          <EntitySetMapping Name="CHITIETDONHANGs">
+            <EntityTypeMapping TypeName="DBToyModel.CHITIETDONHANG">
+              <MappingFragment StoreEntitySet="CHITIETDONHANG">
+                <ScalarProperty Name="MaToy" ColumnName="MaToy" />
+                <ScalarProperty Name="IdDonHang" ColumnName="IdDonHang" />
+                <ScalarProperty Name="DonGia" ColumnName="DonGia" />
+                <ScalarProperty Name="TenToy" ColumnName="TenToy" />
+                <ScalarProperty Name="ThanhTien" ColumnName="ThanhTien" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DANHMUCs">
+            <EntityTypeMapping TypeName="DBToyModel.DANHMUC">
+              <MappingFragment StoreEntitySet="DANHMUC">
+                <ScalarProperty Name="TenDanhMuc" ColumnName="TenDanhMuc" />
+                <ScalarProperty Name="MaDanhMuc" ColumnName="MaDanhMuc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DONHANGs">
+            <EntityTypeMapping TypeName="DBToyModel.DONHANG">
+              <MappingFragment StoreEntitySet="DONHANG">
+                <ScalarProperty Name="LyDoHuy" ColumnName="LyDoHuy" />
+                <ScalarProperty Name="idNV" ColumnName="idNV" />
+                <ScalarProperty Name="idKhachHang" ColumnName="idKhachHang" />
+                <ScalarProperty Name="MaVanChuyen" ColumnName="MaVanChuyen" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="tongSL" ColumnName="tongSL" />
+                <ScalarProperty Name="NgayDat" ColumnName="NgayDat" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="IdDonHang" ColumnName="IdDonHang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GIOHANGs">
+            <EntityTypeMapping TypeName="DBToyModel.GIOHANG">
+              <MappingFragment StoreEntitySet="GIOHANG">
+                <ScalarProperty Name="idKhachHang" ColumnName="idKhachHang" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="IdGioHang" ColumnName="IdGioHang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KHACHHANGs">
+            <EntityTypeMapping TypeName="DBToyModel.KHACHHANG">
+              <MappingFragment StoreEntitySet="KHACHHANG">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="Ten" ColumnName="Ten" />
+                <ScalarProperty Name="idKhachHang" ColumnName="idKhachHang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KHUYENMAIs">
+            <EntityTypeMapping TypeName="DBToyModel.KHUYENMAI">
+              <MappingFragment StoreEntitySet="KHUYENMAI">
+                <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+                <ScalarProperty Name="NgayBatDau" ColumnName="NgayBatDau" />
+                <ScalarProperty Name="PhanTramGiam" ColumnName="PhanTramGiam" />
+                <ScalarProperty Name="TenKM" ColumnName="TenKM" />
+                <ScalarProperty Name="MaKM" ColumnName="MaKM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NHANVIENs">
+            <EntityTypeMapping TypeName="DBToyModel.NHANVIEN">
+              <MappingFragment StoreEntitySet="NHANVIEN">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="Luong" ColumnName="Luong" />
+                <ScalarProperty Name="TenNV" ColumnName="TenNV" />
+                <ScalarProperty Name="idNV" ColumnName="idNV" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="THANHTOANs">
+            <EntityTypeMapping TypeName="DBToyModel.THANHTOAN">
+              <MappingFragment StoreEntitySet="THANHTOAN">
+                <ScalarProperty Name="IdDonHang" ColumnName="IdDonHang" />
+                <ScalarProperty Name="idTT" ColumnName="idTT" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="PhuongThucTT" ColumnName="PhuongThucTT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TOYs">
+            <EntityTypeMapping TypeName="DBToyModel.TOY">
+              <MappingFragment StoreEntitySet="TOY">
+                <ScalarProperty Name="MaKM" ColumnName="MaKM" />
+                <ScalarProperty Name="MaDanhMuc" ColumnName="MaDanhMuc" />
+                <ScalarProperty Name="GiaKM" ColumnName="GiaKM" />
+                <ScalarProperty Name="VAT" ColumnName="VAT" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="GiaGoc" ColumnName="GiaGoc" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="TenToy" ColumnName="TenToy" />
+                <ScalarProperty Name="MaToy" ColumnName="MaToy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VANCHUYENs">
+            <EntityTypeMapping TypeName="DBToyModel.VANCHUYEN">
+              <MappingFragment StoreEntitySet="VANCHUYEN">
+                <ScalarProperty Name="ThoiGianGiao" ColumnName="ThoiGianGiao" />
+                <ScalarProperty Name="PhiVanChuyen" ColumnName="PhiVanChuyen" />
+                <ScalarProperty Name="TenDonVi" ColumnName="TenDonVi" />
+                <ScalarProperty Name="MaVanChuyen" ColumnName="MaVanChuyen" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Trong" TypeName="DBToyModel.Trong" StoreEntitySet="Trong">
+            <EndProperty Name="TOY">
+              <ScalarProperty Name="MaToy" ColumnName="MaToy" />
+            </EndProperty>
+            <EndProperty Name="GIOHANG">
+              <ScalarProperty Name="IdGioHang" ColumnName="IdGioHang" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

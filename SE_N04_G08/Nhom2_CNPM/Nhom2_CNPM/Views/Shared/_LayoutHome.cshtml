@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toy Shop</title>
+    <link rel="stylesheet" href="~/Content/mystyle/StyleHome.css" />
+</head>
+
+<body>
+    <script src="~/Scripts/Filter/ProductFilter.js"></script>
+    <script src="~/Scripts/Menu/MenuDrop.js"></script>
+    <header>
+        <div class="nav-bar">
+            <div class="menu-wrapper">
+                <img src="~/image/menu.png" class="icon menu-toggle" alt="Menu" onclick="toggleMenu()" />
+
+                <div class="menu-dropdown" id="menuDropdown">
+                    <a href="@Url.Action("LichSu", "LichSuDonHang")">Lịch sử đơn hàng</a>
+                    <a href="@Url.Action("BanhTheoLoai", "Home", new { id = "DANHMUC001" })">Xe</a>
+                    <a href="@Url.Action("BanhTheoLoai", "Home", new { id = "DANHMUC002" })">Lắp ráp</a>
+                    <a href="@Url.Action("BanhTheoLoai", "Home", new { id = "DANHMUC003" })">Búp bê</a>
+                    <a href="@Url.Action("BanhTheoLoai", "Home", new { id = "DANHMUC004" })">Dụng cụ âm nhạc</a>
+                    <a href="@Url.Action("BanhTheoLoai", "Home", new { id = "DANHMUC005" })">Xe Transformer</a>
+                </div>
+            </div>
+            <!-- Search icon -->
+            <img src="~/image/search.png" class="icon-search" alt="Search" />
+
+            <!-- Search box -->
+            <div class="search-container">
+                <input type="text" id="search-box" placeholder="Tìm kiếm..." autocomplete="off" />
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <!-- Filter -->
+            <div class="dropdown-filter">
+                <img src="~/image/filter.png" class="icon-filter" alt="Lọc" onclick="toggleDropdown()" />
+
+                <div id="filter-dropdown" class="dropdown-content">
+                    <a href="@Url.Action("Filter", "Product", new { sortOrder = "asc" })">Giá: Thấp đến Cao</a>
+                    <a href="@Url.Action("Filter", "Product", new { sortOrder = "desc" })">Giá: Cao đến Thấp</a>
+                </div>
+            </div>
+            <div class="cart">
+                @Html.Action("CartPartial", "Cart")
+            </div>
+            <div class="login">
+                @if (Session["TenKhach"] != null)
+                {
+                    <div class="dropdown">
+                        <button class="login-btn dropdown-toggle">
+                            @Session["TenKhach"] ▼
+                        </button>
+                        <div class="dropdown-menu">
+                            <button class="dropdown-item" onclick="window.location.href='@Url.Action("DangXuat", "KhachHang")'">
+                                Đăng xuất
+                            </button>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <button class="login-btn" onclick="window.location.href='@Url.Action("DangNhap", "KhachHang")'">
+                        Log in
+                    </button>
+                }
+            </div>
+        </div>
+    </header>
+
+    <div class="banner-slide">
+        <section class="banner" id="slider">
+            <img src="~/image/banner.jpg" alt="Toy Banner" class="banner-img" />
+            <img src="~/image/banner4.jpg" alt="Toy Banner 2" class="banner-img" />
+            <img src="~/image/banner5.jpg" alt="Toy Banner 3" class="banner-img" />
+        </section>
+    </div>
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-contact">
+            <!-- <div>
+                <img src="image/birthday-cake.png" class="footer-dec" alt="Cake Icon">
+                <img src="image/confetti.png" class="footer-dec">
+            </div> -->
+            <div class="contact-info">
+                <div class="contact-left">
+                    <p><img src="~/image/phone-call.png" class="contact-icon"> +012 345 678 90</p>
+                    <p><img src="~/image/email.png" class="contact-icon"> abc123@example.com</p>
+                </div>
+                <div class="contact-right">
+                    <p>
+                        <img src="~/image/location-pin.png" class="contact-icon"> 742 Evergreen Terrace, Springfield, IL
+                        62704,
+                        USA
+                    </p>
+                    <p><img src="~/image/clock.png" class="contact-icon"> 9:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-word">
+                <p>© 2024 Cake Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="footer-bottom">
+        <div class="social-icon">
+            <img src="~/image/instagram.png" class="footer-icon">
+            <img src="~/image/tik-tok.png" class="footer-icon">
+            <img src="~/image/snapchat.png" class="footer-icon">
+            <img src="~/image/twitter.png" class="footer-icon">
+            <img src="~/image/youtube.png" class="footer-icon">
+            <img src="~/image/facebook.png" class="footer-icon">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+    $(document).ready(function () {
+        $('#search-box').on('input', function () {
+            var keyword = $(this).val();
+            if (keyword.length > 0) {
+                $.ajax({
+                    url: '@Url.Action("Search", "Product")',
+                    type: 'GET',
+                    data: { query: keyword },
+                    success: function (data) {
+                        $('#search-results').html(data);
+                        $('#search-results').show();
+                    }
+                });
+            } else {
+                $('#search-results').hide();
+            }
+        });
+
+        // Ẩn kết quả khi click ra ngoài
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('#search-box, #search-results').length) {
+                $('#search-results').hide();
+            }
+        });
+    });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

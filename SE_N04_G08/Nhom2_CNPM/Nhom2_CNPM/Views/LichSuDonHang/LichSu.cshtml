@@ -1,0 +1,102 @@
+﻿@model List<Nhom2_CNPM.Models.DonHangViewModel>
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<h2 style="text-align:center; margin-top: 20px;">LỊCH SỬ ĐƠN HÀNG</h2>
+<hr />
+
+@if (!Model.Any())
+{
+    <p style="text-align: center;">Bạn chưa có đơn hàng nào.</p>
+}
+else
+{
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>Mã đơn hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var don = Model[i];
+                <tr>
+                    <td>@don.IdDonHang</td>
+                    <td>@don.NgayDat.ToString("dd/MM/yyyy")</td>
+                    <td>@don.TongTien.ToString("N0") VNĐ</td>
+                    <td>@don.TrangThai</td>
+                    <td>
+                        <button onclick="toggleDetails(@i)">Xem</button>
+                        @if (don.TrangThai == "Chờ xử lý")
+                        {
+                            <button type="button" onclick="showCancelForm(@i)">Hủy</button>
+
+                            <div id="cancel-form-@i" style="display: none; margin-top: 5px;">
+                                <form method="post" action="@Url.Action("HuyDon", "LichSuDonHang")" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này?');">
+                                    <input type="hidden" name="idDonHang" value="@don.IdDonHang" />
+                                    <input type="text" name="lyDoHuy" placeholder="Lý do hủy..." required style="width: 150px;" />
+                                    <button type="submit">Xác nhận hủy</button>
+                                </form>
+                            </div>
+                        }
+                    </td>
+                </tr>
+
+                <tr id="details-@i" class="details-row" style="display: none;">
+                    <td colspan="5">
+                        <table class="detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên bánh</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                    <th>Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ct in don.ChiTietDonHangs)
+                                {
+                                    <tr>
+                                        <td>@ct.TenToy</td>
+                                        <td>@ct.SoLuong</td>
+                                        <td>@ct.DonGia.ToString("N0") VNĐ</td>
+                                        <td>@ct.ThanhTien.ToString("N0") VNĐ</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script>
+        function toggleDetails(index) {
+            var row = document.getElementById('details-' + index);
+            if (row.style.display === 'none') {
+                row.style.display = 'table-row';
+            } else {
+                row.style.display = 'none';
+            }
+        }
+
+        function showCancelForm(index) {
+            var form = document.getElementById('cancel-form-' + index);
+            form.style.display = 'block';
+        }
+    </script>
+}
+
+
+
+

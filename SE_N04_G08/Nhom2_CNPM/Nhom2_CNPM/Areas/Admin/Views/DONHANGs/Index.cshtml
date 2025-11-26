@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Nhom2_CNPM.Models.DONHANG>
+
+@{
+    ViewBag.Title = "Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>QUẢN LÝ ĐƠN HÀNG</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayDat)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tongSL)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TongTien)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LyDoHuy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.KHACHHANG.idKhachHang)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NHANVIEN.idNV)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VANCHUYEN.MaVanChuyen)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.TrangThai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NgayDat)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tongSL)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TongTien)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LyDoHuy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.KHACHHANG.idKhachHang)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NHANVIEN.idNV)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VANCHUYEN.MaVanChuyen)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.IdDonHang }) |
+            @Html.ActionLink("Details", "Details", new { id = item.IdDonHang }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.IdDonHang })
+            <a href="@Url.Action("XuatPDF", "DONHANGs", new { idDonHang = item.IdDonHang })" class="btn btn-success btn-sm" target="_blank">Xuất hóa đơn PDF</a>
+        </td>
+    </tr>
+}
+
+</table>

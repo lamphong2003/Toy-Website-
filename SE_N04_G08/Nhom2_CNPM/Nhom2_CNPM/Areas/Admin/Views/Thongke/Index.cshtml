@@ -1,0 +1,210 @@
+﻿@model Nhom2_CNPM.Models.ThongKeViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2 class="text-center mb-4">THỐNG KÊ DOANH THU</h2>
+
+<!-- Form lọc theo ngày -->
+<form method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Từ ngày:</label>
+            <input type="date" name="TuNgay" class="form-control" value="@Model.TuNgay?.ToString(" yyyy-MM-dd")" />
+        </div>
+        <div class="col-md-3">
+            <label>Đến ngày:</label>
+            <input type="date" name="DenNgay" class="form-control" value="@Model.DenNgay?.ToString(" yyyy-MM-dd")" />
+        </div>
+        <div class="col-md-3 mt-4">
+            <button type="submit" class="btn btn-primary">Lọc theo ngày</button>
+        </div>
+    </div>
+</form>
+
+<!-- Thống kê tổng -->
+<div class="row text-center mb-5">
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h4>Tổng doanh thu</h4>
+            <p>@Model.TongDoanhThu.ToString("N0") VNĐ</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white p-3">
+            <h4>Tổng số đơn hàng</h4>
+            <p>@Model.SoDonHang</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-3">
+            <h4>Tổng số lượng đồ chơi bán</h4>
+            <p>@Model.SoLuongDoChoiBanDuoc</p>
+        </div>
+    </div>
+</div>
+
+<!-- Doanh thu 7 ngày gần nhất -->
+<h4>📅 Doanh thu 7 ngày gần nhất:</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoNgays.OrderByDescending(x => x.Ngay))
+        {
+            <tr>
+                <td>@item.Ngay.ToString("dd/MM/yyyy")</td>
+                <td>@item.TongTien.ToString("N0") VNĐ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Bảng doanh thu theo tháng -->
+<h4>📊 Doanh thu theo tháng:</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tháng/Năm</th>
+            <th>Doanh thu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DoanhThuTheoThangs)
+        {
+            <tr>
+                <td>@item.Thang/@item.Nam</td>
+                <td>@item.TongTien.ToString("N0") VNĐ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Biểu đồ doanh thu theo tháng -->
+<h5 class="mt-4">📈 Biểu đồ doanh thu theo tháng</h5>
+<canvas id="chartDoanhThuThang" height="100"></canvas>
+
+<!-- Top 5 bánh bán chạy -->
+<h4 class="mt-5">Top 5 đồ chơi bán chạy:</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên bánh</th>
+            <th>Số lượng bán</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.TopToyBanChays)
+        {
+            <tr>
+                <td>@item.TenToy</td>
+                <td>@item.SoLuong</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- 🚫 Thống kê đơn hàng bị huỷ theo lý do -->
+<h4 class="mt-5 text-danger">🚫 Thống kê đơn hàng bị huỷ theo lý do:</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Lý do huỷ</th>
+            <th>Số lượng đơn</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.DonHuyTheoLyDos != null && Model.DonHuyTheoLyDos.Any())
+        {
+            foreach (var item in Model.DonHuyTheoLyDos)
+            {
+                var lyDo = string.IsNullOrWhiteSpace(item.LyDo) ? "Không rõ lý do" : item.LyDo.Trim();
+                <tr>
+                    <td>@lyDo</td>
+                    <td>@item.SoLuong</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="2" class="text-center text-muted">Không có đơn huỷ trong thời gian đã chọn.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Script biểu đồ doanh thu theo tháng -->
+<script>
+    const labelsThang = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.DoanhThuTheoThangs.Select(x => $"{x.Thang:D2}/{x.Nam}")
+    ));
+
+    const dataThang = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.DoanhThuTheoThangs.Select(x => x.TongTien)
+    ));
+
+    const ctxThang = document.getElementById('chartDoanhThuThang').getContext('2d');
+    new Chart(ctxThang, {
+        type: 'bar',
+        data: {
+            labels: labelsThang,
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: dataThang,
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Thống kê doanh thu theo tháng',
+                    font: {
+                        size: 18
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let value = context.parsed.y;
+                            return value.toLocaleString('vi-VN') + ' VNĐ';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString('vi-VN') + ' VNĐ';
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu (VNĐ)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Tháng/Năm'
+                    }
+                }
+            }
+        }
+    });
+</script>
+

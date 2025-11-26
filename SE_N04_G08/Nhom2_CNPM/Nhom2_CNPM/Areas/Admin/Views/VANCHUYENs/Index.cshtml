@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Nhom2_CNPM.Models.VANCHUYEN>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TenDonVi)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PhiVanChuyen)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ThoiGianGiao)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.TrangThai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TenDonVi)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PhiVanChuyen)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ThoiGianGiao)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.MaVanChuyen }) |
+            @Html.ActionLink("Details", "Details", new { id=item.MaVanChuyen }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.MaVanChuyen })
+        </td>
+    </tr>
+}
+
+</table>

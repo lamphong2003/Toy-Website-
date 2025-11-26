@@ -1,0 +1,12 @@
+﻿@model List<Nhom2_CNPM.Models.TOY>
+
+@foreach (var item in Model)
+{
+    <a href="@Url.Action("ChiTiet", "ChiTiet", new { id = item.MaToy })" class="search-item">
+        <img src="~/image/@item.HinhAnh" alt="@item.TenToy" class="search-thumbnail" />
+        <div class="search-info">
+            <div class="search-name">@item.TenToy</div>
+            <div class="search-price">@String.Format("{0:N0} đ", item.GiaGoc)</div>
+        </div>
+    </a>
+}

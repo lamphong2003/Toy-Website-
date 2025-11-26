@@ -1,0 +1,83 @@
+﻿@model Nhom2_CNPM.Models.DONHANG
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutBE.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>DONHANG</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrangThai)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NgayDat)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NgayDat)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tongSL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tongSL)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TongTien)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TongTien)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LyDoHuy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LyDoHuy)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KHACHHANG.Ten)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KHACHHANG.idKhachHang)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.TenNV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.idNV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.VANCHUYEN.TrangThai)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.VANCHUYEN.MaVanChuyen)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.IdDonHang }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
